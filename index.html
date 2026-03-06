@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportGear Hub - Sports Equipment Blog</title>
+  <style>
+    :root {
+      --blue: #0b3c7d;
+      --blue-light: #1456b8;
+      --yellow: #ffd34e;
+      --bg-light: #f4f7fb;
+      --text-dark: #1b1b1b;
+      --text-muted: #555;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-logo span {
+      display: inline-block;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-left: auto;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--yellow);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-left: 1.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.25rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .nav-search input {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-size: 0.85rem;
+      width: 140px;
+    }
+
+    .nav-search input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-search button {
+      border: none;
+      background: var(--yellow);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .nav-search button:hover {
+      background: #ffe27f;
+    }
+
+    /* Hero & Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 40%, #1e6ad4 100%);
+      color: var(--white);
+      padding: 3.5rem 1.25rem 2.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 211, 78, 0.16);
+      border: 1px solid rgba(255, 211, 78, 0.5);
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-tag span {
+      background: var(--yellow);
+      color: var(--blue);
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 3.3vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      max-width: 32rem;
+      font-size: 0.97rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      border: none;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta span::before {
+      content: "●";
+      color: var(--yellow);
+      font-size: 0.6rem;
+    }
+
+    .hero-card {
+      background: rgba(11, 60, 125, 0.12);
+      border-radius: 1rem;
+      padding: 1.4rem 1.4rem 1.1rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 22px 40px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hero-card-pill {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 211, 78, 0.16);
+      border: 1px solid rgba(255, 211, 78, 0.5);
+      color: var(--yellow);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-item {
+      background: rgba(7, 41, 90, 0.7);
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.7rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-card-item strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .hero-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-card-foot button {
+      border: none;
+      background: var(--yellow);
+      color: var(--blue);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Scrolling Promotion Banner */
+    .promo-ticker {
+      background: var(--yellow);
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .promo-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 0.4rem 0;
+      animation: scroll-left 18s linear infinite;
+    }
+
+    .promo-item {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .promo-item span {
+      background: var(--blue);
+      color: var(--yellow);
+      border-radius: 999px;
+      padding: 0.15rem 0.5rem;
+      margin-right: 0.4rem;
+      font-size: 0.7rem;
+    }
+
+    @keyframes scroll-left {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto 3rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.6fr);
+      gap: 2rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+      color: var(--blue);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Catalogue / Blog Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 0.9rem;
+      padding: 0.95rem;
+      box-shadow: 0 4px 10px rgba(11, 60, 125, 0.08);
+      border: 1px solid rgba(11, 60, 125, 0.06);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      background: rgba(11, 60, 125, 0.06);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn-card {
+      border: none;
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-card:hover {
+      background: var(--blue-light);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    .price span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Upcoming Section */
+    .upcoming-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .upcoming-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed rgba(11, 60, 125, 0.15);
+      gap: 1rem;
+    }
+
+    .upcoming-item span:first-child {
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .upcoming-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Sidebar */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-block {
+      background: var(--white);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      border: 1px solid rgba(11, 60, 125, 0.06);
+      box-shadow: 0 4px 10px rgba(11, 60, 125, 0.05);
+    }
+
+    .sidebar-block h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--blue);
+    }
+
+    .sidebar-block p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .signup-form label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .signup-form input {
+      border-radius: 0.55rem;
+      border: 1px solid rgba(11, 60, 125, 0.25);
+      padding: 0.5rem 0.55rem;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .signup-form button {
+      margin-top: 0.4rem;
+      border-radius: 0.55rem;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.55rem;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .signup-form button:hover {
+      background: var(--blue-light);
+    }
+
+    .list-bullets {
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .list-bullets li {
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(11, 60, 125, 0.12);
+      padding: 1.5rem 1.25rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      background: var(--white);
+    }
+
+    footer strong {
+      color: var(--blue);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        margin-top: 1rem;
+      }
+      main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      aside {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+      }
+      .nav-links {
+        order: 2;
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+      }
+      .nav-search {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-search input {
+        width: 100%;
+      }
+      .hero {
+        padding-top: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-logo">
+        SportGear
+        <span>Blog</span>
+      </div>
+      <div class="nav-links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#about">About Us</a>
+        <a href="#signup">Sign Up</a>
+      </div>
+      <form class="nav-search" action="#" method="get">
+        <input type="search" name="q" placeholder="Search gear..." />
+        <button type="submit">Search</button>
+      </form>
+    </nav>
+  </header>
+
+  <!-- Hero / Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">
+          <span>New</span>
+          Pro tips & honest reviews on the latest sports equipment.
+        </div>
+        <h1>Upgrade Your Game with Pro‑Level Sports Gear</h1>
+        <p>
+          From running shoes and basketballs to smart fitness trackers, SportGear Hub breaks down
+          what actually matters so you buy equipment that performs when it counts.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" type="button">
+            Shop Featured Gear
+          </button>
+          <button class="btn-secondary" type="button">
+            Read Buying Guides
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span>Expert-backed recommendations</span>
+          <span>Budget & pro options covered</span>
+          <span>Weekly deal highlights</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Top promotion">
+        <div class="hero-card-header">
+          <div class="hero-card-title">Weekend Flash Sale</div>
+          <div class="hero-card-pill">Up to 40% Off</div>
+        </div>
+        <div class="hero-card-grid">
+          <div class="hero-card-item">
+            <strong>Running Essentials</strong>
+            Lightweight shoes, compression socks & GPS watches bundled for maximum value.
+          </div>
+          <div class="hero-card-item">
+            <strong>Court Ready</strong>
+            Indoor / outdoor basketballs with premium grip for every level.
+          </div>
+          <div class="hero-card-item">
+            <strong>Home Gym</strong>
+            Adjustable dumbbells, resistance bands and mats to build strength at home.
+          </div>
+          <div class="hero-card-item">
+            <strong>Team Sports Packs</strong>
+            Match balls, cones and bibs for coaches kitting out their squad.
+          </div>
+        </div>
+        <div class="hero-card-foot">
+          <span>Limited stock · Online only</span>
+          <button type="button">
+            Grab the Deal
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Scrolling Promotions -->
+  <div class="promo-ticker" aria-label="Latest promotions">
+    <div class="promo-inner">
+      <div class="promo-item">
+        <span>Hot</span> 25% OFF elite running shoes · Free returns
+      </div>
+      <div class="promo-item">
+        <span>Bundle</span> Buy 2 basketballs, get a pump FREE
+      </div>
+      <div class="promo-item">
+        <span>Limited</span> Smartwatches under $99 · Today only
+      </div>
+      <div class="promo-item">
+        <span>New</span> Summer football collection just landed
+      </div>
+      <div class="promo-item">
+        <span>VIP</span> Members get early access to gear drops
+      </div>
+
+      <!-- duplicate for seamless loop -->
+      <div class="promo-item">
+        <span>Hot</span> 25% OFF elite running shoes · Free returns
+      </div>
+      <div class="promo-item">
+        <span>Bundle</span> Buy 2 basketballs, get a pump FREE
+      </div>
+      <div class="promo-item">
+        <span>Limited</span> Smartwatches under $99 · Today only
+      </div>
+      <div class="promo-item">
+        <span>New</span> Summer football collection just landed
+      </div>
+      <div class="promo-item">
+        <span>VIP</span> Members get early access to gear drops
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Left column: Catalogue & Upcoming & About -->
+    <div>
+      <section id="catalogue" aria-labelledby="catalogue-title">
+        <h2 class="section-title" id="catalogue-title">Featured Catalogue</h2>
+        <p class="section-subtitle">
+          Curated picks from the latest drops in running, court, field and gym gear—with a focus
+          on performance, durability and value.
+        </p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-tag">Running</div>
+            <h3>Carbon-Plated Distance Running Shoes</h3>
+            <p>
+              Designed for race day speed with a responsive midsole and breathable upper, ideal
+              for half and full marathons.
+            </p>
+            <div class="card-meta">
+              Best for neutral runners targeting PBs over 10K or longer distances.
+            </div>
+            <div class="card-cta">
+              <div class="price">
+                $189 <span>· Free shipping</span>
+              </div>
+              <button class="btn-card" type="button">
+                Buy This Shoe
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Basketball</div>
+            <h3>Premium Indoor / Outdoor Basketball</h3>
+            <p>
+              Deep channels and durable composite leather give you elite grip on both hardwood
+              and street courts.
+            </p>
+            <div class="card-meta">
+              Official size 7 · Moisture-wicking cover for better control in every condition.
+            </div>
+            <div class="card-cta">
+              <div class="price">
+                $59 <span>· Pump included</span>
+              </div>
+              <button class="btn-card" type="button">
+                Get This Ball
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Fitness</div>
+            <h3>Space-Saving Adjustable Dumbbells</h3>
+            <p>
+              Replace an entire rack with one compact pair. Quick dial system lets you switch
+              between weights mid‑workout.
+            </p>
+            <div class="card-meta">
+              Ideal for home gyms with limited floor space and varied strength routines.
+            </div>
+            <div class="card-cta">
+              <div class="price">
+                $249 <span>· Pair</span>
+              </div>
+              <button class="btn-card" type="button">
+                Build Your Home Gym
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="upcoming" aria-labelledby="upcoming-title">
+        <div class="upcoming-label">Upcoming gear & content</div>
+        <h2 class="section-title" id="upcoming-title">What’s Coming Next</h2>
+        <p class="section-subtitle">
+          Stay ahead of the curve—these launches and deep‑dive reviews are on our editorial
+          calendar.
+        </p>
+        <ul class="upcoming-list">
+          <li class="upcoming-item">
+            <span>Smart Football Boots with Built‑In Trackers</span>
+            <span>Launch review · April 12</span>
+          </li>
+          <li class="upcoming-item">
+            <span>Best Budget Home Gym Setups Under $500</span>
+            <span>Guide & product roundup</span>
+          </li>
+          <li class="upcoming-item">
+            <span>How to Pick the Right Court Shoe for Your Sport</span>
+            <span>Comparison of 8 top models</span>
+          </li>
+          <li class="upcoming-item">
+            <span>Readers’ Choice: Gear That Surprised You</span>
+            <span>Community poll & feature</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">About SportGear Hub</h2>
+        <p class="section-subtitle">
+          A sports equipment blog built by athletes, coaches and reviewers who actually train,
+          compete and test in the field.
+        </p>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+          We started SportGear Hub to cut through the marketing noise and give you clear,
+          practical advice on the gear that helps you move better—whether you’re lacing up for
+          your first 5K or coaching a championship team.
+        </p>
+        <ul class="list-bullets">
+          <li>Hands‑on testing with real‑world training blocks.</li>
+          <li>Side‑by‑side comparisons so you understand trade‑offs.</li>
+          <li>Honest recommendations for beginners, intermediates and pros.</li>
+          <li>Deal alerts when high‑quality gear actually goes on sale.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Right column: Sign Up, quick links, etc. -->
+    <aside>
+      <section id="signup" class="sidebar-block" aria-labelledby="signup-title">
+        <h3 id="signup-title">Sign Up for Gear Alerts</h3>
+        <p>
+          Get one curated email each week with new reviews, price drops and pro tips—no spam, just
+          the best of the sports equipment world.
+        </p>
+        <form class="signup-form" action="#" method="post">
+          <label for="signup-name">Name</label>
+          <input type="text" id="signup-name" name="name" placeholder="Alex Player" required />
+
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" name="email" placeholder="you@example.com" required />
+
+          <button type="submit">
+            Join the Newsletter
+          </button>
+        </form>
+      </section>
+
+      <section class="sidebar-block">
+        <h3>Quick Buy Call‑to‑Actions</h3>
+        <p>Ready to shop right now? Jump straight into our most popular buying journeys.</p>
+        <button class="btn-primary" type="button" style="width: 100%; margin-bottom: 0.5rem;">
+          Explore Running Shoe Deals
+        </button>
+        <button class="btn-secondary" type="button" style="width: 100%; border-color: var(--blue); color: var(--blue);">
+          Compare Home Gym Bundles
+        </button>
+      </section>
+
+      <section class="sidebar-block">
+        <h3>Trending Categories</h3>
+        <ul class="list-bullets">
+          <li>Trail running shoes for mixed terrain</li>
+          <li>Wearables for tracking heart rate & recovery</li>
+          <li>Indoor cycling accessories and mats</li>
+          <li>Protective gear for contact sports</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <div>
+      © <span id="year"></span> <strong>SportGear Hub</strong>. Built as a sports equipment blog with blue &amp; yellow vibes, ready for Netlify deployment.
+    </div>
+  </footer>
+
+  <script>
+    // simple enhancement; safe for Netlify static hosting
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
